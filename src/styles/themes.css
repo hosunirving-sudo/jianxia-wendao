@@ -1,0 +1,130 @@
+/* ==========================================================================
+   剑匣问道 · 主流阅读三主题 (宣纸 / 竹青护眼 / 玄墨夜读) & 字号系统
+   ========================================================================== */
+
+:root {
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'STKaiti', Georgia, serif;
+  --font-kaiti: 'STKaiti', 'Kaiti SC', 'Songti SC', serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', sans-serif;
+
+  /* 品级色 */
+  --rarity-common: #878277;
+  --rarity-spirit: #2a876f;
+  --rarity-xuan: #4479bf;
+  --rarity-earth: #b88428;
+
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+  --reader-font-size: 18px;
+}
+
+html[data-fontsize="sm"] { --reader-font-size: 16px; }
+html[data-fontsize="md"] { --reader-font-size: 18px; }
+html[data-fontsize="lg"] { --reader-font-size: 20.5px; }
+
+/* 1. 宣纸默认主题 (主流网文米黄暖白) */
+html[data-theme="paper"] {
+  --bg-outer: #ddd2be;
+  --bg-primary: #f5efe2;
+  --bg-surface: #ece3d1;
+  --bg-surface-2: #e3d7c0;
+  --bg-elevated: #faf6ed;
+  --bg-glass: rgba(245, 239, 226, 0.96);
+  --bg-capsule: rgba(35, 31, 26, 0.06);
+
+  --text-primary: #231f1a;
+  --text-secondary: #5a5043;
+  --text-muted: #8b7f6e;
+
+  --accent-gold: #9a6c22;
+  --accent-gold-soft: rgba(154, 108, 34, 0.13);
+  --accent-jade: #287461;
+  --accent-jade-soft: rgba(40, 116, 97, 0.13);
+  --accent-cinnabar: #b33827;
+  --accent-cinnabar-soft: rgba(179, 56, 39, 0.12);
+
+  --border-subtle: rgba(120, 95, 58, 0.16);
+  --border-strong: rgba(154, 108, 34, 0.45);
+  --shadow-shell: 0 24px 55px rgba(56, 44, 28, 0.24), 0 0 0 1px rgba(120, 95, 58, 0.18);
+  --shadow-card: 0 4px 14px rgba(68, 52, 32, 0.08);
+
+  --svg-sky-top: #f2e9d8;
+  --svg-sky-bot: #e3d5bd;
+  --svg-mountain-far: #c6b79f;
+  --svg-mountain-mid: #9c8d77;
+  --svg-mountain-near: #4a4035;
+  --svg-mist: rgba(250, 245, 235, 0.55);
+  --svg-moon: #b33827;
+  --danmaku-shadow: 0 1px 3px rgba(245, 239, 226, 0.95);
+}
+
+/* 2. 竹青护眼主题 */
+html[data-theme="sage"] {
+  --bg-outer: #cbd6bf;
+  --bg-primary: #e4edd9;
+  --bg-surface: #d7e3c9;
+  --bg-surface-2: #ccd9bc;
+  --bg-elevated: #edf4e4;
+  --bg-glass: rgba(228, 237, 217, 0.96);
+  --bg-capsule: rgba(33, 41, 30, 0.06);
+
+  --text-primary: #21291e;
+  --text-secondary: #4a5744;
+  --text-muted: #72806b;
+
+  --accent-gold: #84651f;
+  --accent-gold-soft: rgba(132, 101, 31, 0.13);
+  --accent-jade: #236b52;
+  --accent-jade-soft: rgba(35, 107, 82, 0.14);
+  --accent-cinnabar: #ad3929;
+  --accent-cinnabar-soft: rgba(173, 57, 41, 0.12);
+
+  --border-subtle: rgba(68, 92, 60, 0.18);
+  --border-strong: rgba(35, 107, 82, 0.44);
+  --shadow-shell: 0 24px 55px rgba(32, 48, 28, 0.22), 0 0 0 1px rgba(68, 92, 60, 0.2);
+  --shadow-card: 0 4px 14px rgba(32, 48, 28, 0.08);
+
+  --svg-sky-top: #dce8cf;
+  --svg-sky-bot: #c7d9b6;
+  --svg-mountain-far: #a8bd98;
+  --svg-mountain-mid: #7d966d;
+  --svg-mountain-near: #384930;
+  --svg-mist: rgba(237, 244, 228, 0.55);
+  --svg-moon: #ad3929;
+  --danmaku-shadow: 0 1px 3px rgba(228, 237, 217, 0.95);
+}
+
+/* 3. 玄墨夜读主题 */
+html[data-theme="ink"] {
+  --bg-outer: #080a0c;
+  --bg-primary: #121518;
+  --bg-surface: #1a1f24;
+  --bg-surface-2: #222930;
+  --bg-elevated: #272f38;
+  --bg-glass: rgba(18, 21, 24, 0.96);
+  --bg-capsule: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #dfd7c7;
+  --text-secondary: #a8a090;
+  --text-muted: #767064;
+
+  --accent-gold: #d4af68;
+  --accent-gold-soft: rgba(212, 175, 104, 0.15);
+  --accent-jade: #4ca992;
+  --accent-jade-soft: rgba(76, 169, 146, 0.15);
+  --accent-cinnabar: #c94a38;
+  --accent-cinnabar-soft: rgba(201, 74, 56, 0.16);
+
+  --border-subtle: rgba(212, 175, 104, 0.16);
+  --border-strong: rgba(212, 175, 104, 0.42);
+  --shadow-shell: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 104, 0.15);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.36);
+
+  --svg-sky-top: #10151b;
+  --svg-sky-bot: #1d252e;
+  --svg-mountain-far: #232c36;
+  --svg-mountain-mid: #171e25;
+  --svg-mountain-near: #0d1115;
+  --svg-mist: rgba(223, 215, 199, 0.12);
+  --svg-moon: #efe3c4;
+  --danmaku-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}

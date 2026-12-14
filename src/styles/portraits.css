@@ -1,0 +1,419 @@
+/* ---------------- 人物立绘：全屏彩插扉页 / 页内羽化卡 / 红颜录 / Lightbox ---------------- */
+.splash-page-card {
+  position: relative;
+  flex: 1;
+  min-height: 460px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  background: #101316;
+  animation: splashReveal 0.45s var(--ease-ink) both;
+}
+
+.splash-page-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.splash-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 58px 16px 16px;
+  background: linear-gradient(180deg, rgba(12, 14, 17, 0) 0%, rgba(12, 14, 17, 0.72) 45%, rgba(12, 14, 17, 0.94) 100%);
+  color: #f4ece0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.splash-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.splash-name-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.splash-name-group > .vermilion-seal { flex-shrink: 0; }
+
+.splash-name {
+  white-space: nowrap;
+  font-family: var(--font-kaiti);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff8eb;
+}
+
+.splash-role-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(212, 175, 104, 0.22);
+  border: 1px solid rgba(212, 175, 104, 0.55);
+  color: #f2d594;
+}
+
+.splash-quote {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(244, 236, 224, 0.9);
+  margin: 2px 0 4px;
+}
+
+.splash-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline-end: 30px; /* Keep the page-turn hint clear of the floating Sword-Box button. */
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: rgba(244, 236, 224, 0.72);
+}
+
+.btn-zoom-portrait {
+  border: 1px solid rgba(212, 175, 104, 0.55);
+  background: rgba(20, 24, 28, 0.7);
+  color: #f2d594;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+/* 页内立绘横卡 */
+.inline-portrait-card {
+  position: relative;
+  height: 168px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 0 14px;
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+
+.inline-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+/* 提灯与曦月的头饰靠近原图顶边，横裁从顶端开始。 */
+.inline-portrait-card:has([data-portrait='suqingxue_lantern']) { height: 224px; }
+.inline-portrait-card:has([data-portrait='mystery_xiyue']) { height: 200px; }
+.inline-portrait-img[data-portrait='suqingxue_lantern'],
+.inline-portrait-img[data-portrait='mystery_xiyue'] { object-position: center top; }
+
+.inline-portrait-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 12px 8px;
+  background: linear-gradient(180deg, transparent 0%, rgba(14, 17, 21, 0.85) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #f4ece0;
+}
+
+/* 剑匣顶部主角定妆照横幅 */
+.protagonist-portrait-banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.protagonist-thumb {
+  width: 70px;
+  height: 94px;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.protagonist-banner-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 红颜录图鉴网格 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.gallery-entry { min-width: 0; }
+.gallery-variants { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+.gallery-variants .btn-mini { font-size: 10px; padding-inline: 6px; }
+.gallery-variants .btn-mini[aria-pressed='true'] { color: var(--accent-gold); border-color: var(--accent-gold); }
+
+.gallery-card {
+  display: block;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+
+.gallery-card.locked {
+  cursor: default;
+  border-style: dashed;
+}
+
+.gallery-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.gallery-card.locked .gallery-card-img {
+  filter: blur(8px) brightness(0.42);
+  transform: scale(1.06);
+}
+
+.gallery-card-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 9px 9px;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 14, 17, 0.88) 100%);
+  color: #f4ece0;
+}
+
+.gallery-card-name {
+  font-family: var(--font-kaiti);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gallery-card-sub {
+  display: block;
+  font-size: 11px;
+  color: rgba(244, 236, 224, 0.78);
+  margin-top: 2px;
+}
+
+.gallery-lock-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #ece5d5;
+  font-size: 12px;
+  text-align: center;
+  padding: 10px;
+}
+
+/* 全屏高清赏图 Lightbox */
+.portrait-lightbox {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 12, 0.92);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-content {
+  width: 100%;
+  max-width: 390px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background: #161a1f;
+  border: 1px solid rgba(212, 175, 104, 0.45);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: splashReveal 0.25s var(--ease-ink) both;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 62dvh;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-meta {
+  padding: 13px 15px 15px;
+  color: #ece5d5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lightbox-head .splash-role-pill,
+.lightbox-head .sheet-close-btn { white-space: nowrap; }
+
+.lightbox-bio {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #b8b0a0;
+  margin: 0;
+}
+
+/* 红颜录 10 人成就进度与神秘剪影卡 */
+.heroine-achievement-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ach-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.ach-title-main {
+  font-family: var(--font-kaiti);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.milestone-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.milestone-pill {
+  border-radius: 8px;
+  padding: 6px 5px;
+  background: var(--bg-primary);
+  border: 1px dashed var(--border-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0.72;
+}
+
+.milestone-pill.achieved {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--border-strong);
+  background: var(--accent-gold-soft);
+}
+
+.milestone-pill-name {
+  font-family: var(--font-kaiti);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.milestone-pill.achieved .milestone-pill-name {
+  color: var(--accent-gold);
+}
+
+.milestone-pill-reward {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.milestone-pill.achieved .milestone-pill-reward {
+  color: var(--accent-jade);
+  font-weight: 600;
+}
+
+.gallery-card.silhouette {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.gallery-card.silhouette svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.silhouette-clue-tag {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(212, 175, 104, 0.22);
+  border: 1px solid rgba(212, 175, 104, 0.45);
+  color: #f2d594;
+}
+
+.lightbox-silhouette-wrap {
+  width: 100%;
+  height: 300px;
+  background: #14161a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lightbox-silhouette-wrap svg {
+  width: 225px;
+  height: 300px;
+  display: block;
+}
+
+@keyframes splashReveal {
+  from { opacity: 0.35; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
