@@ -1,0 +1,434 @@
+{
+  "version": 3,
+  "started": true,
+  "currentChapterIndex": 2,
+  "bookPages": [
+    {
+      "sectionId": "c3_s1",
+      "pageIdx": 0,
+      "isChapterOpener": true,
+      "pageType": "text",
+      "characterId": null,
+      "unlockCharacter": null,
+      "inlinePortrait": null,
+      "portraitCaption": null,
+      "location": "山下 · 青云坊市",
+      "paragraphs": [
+        "次日清晨，青云山下坊市早已人声鼎沸。街道两侧青石铺地，叫卖低阶符箓、灵草与粗糙矿石的散修络绎不绝。",
+        "你径直避开金碧辉煌的赵氏兵阁，拐进坊市最角落一家烟火缭绕的铁匠铺。铺子主人是个独臂老铁匠，正懒洋洋地敲打着一截黑沉沉的铁胚。",
+        "「少侠，我这儿没有花哨带灵纹的贵货，就墙角那柄【百锻玄铁剑】最实在。」老人头也不抬地指了指木架，「千锤百炼去尽杂质的精铁，三十斤重，真气灌进去绝不发虚——看你虎口老茧像个真练剑的，收你十块灵石。」"
+      ],
+      "danmaku": [
+        "逛坊市淘兵器太有修仙那味儿了！"
+      ],
+      "entryEffects": null,
+      "effectsApplied": false,
+      "annotation": null,
+      "end": null,
+      "choiceResolvedIndex": null
+    },
+    {
+      "sectionId": "c3_s1",
+      "pageIdx": 1,
+      "isChapterOpener": false,
+      "pageType": "text",
+      "characterId": null,
+      "unlockCharacter": null,
+      "inlinePortrait": null,
+      "portraitCaption": null,
+      "location": "山下 · 青云坊市",
+      "paragraphs": [
+        "「买下它。」曦月忽然在识海里开口，「这剑虽然只是灵品下阶，胜在分量沉、剑脊厚实，正好拿来练你的拔剑爆发劲！可比那些只好看却一碰就卷刃的绣花剑强多了。」",
+        "你爽快付过十块灵石接过玄铁剑。剑身乌黑内敛，入手沉甸甸的仿佛与手臂血脉相连。刚走出铁匠铺没几步，茶棚旁两名外门杂役压低嗓门的闲谈却飘进了你耳中：",
+        "「听说了吗？王执事把下月外门抽签的木牌动了手脚，第一轮就要把那个姓林的废柴分给赵天霸！不过赵少爷嫌麻烦，好像先派了‘铁拳王虎’去半道教训他一顿呢……」",
+        {
+          "type": "system",
+          "text": "购入灵品法剑【百锻玄铁剑】！记得在灵玉珠【行囊】中点击装备，并顺手服用丹药准备突破！"
+        }
+      ],
+      "danmaku": null,
+      "entryEffects": {
+        "addItem": [
+          {
+            "id": "spirit_iron_sword",
+            "qty": 1
+          }
+        ],
+        "exp": 25
+      },
+      "effectsApplied": true,
+      "annotation": null,
+      "end": {
+        "type": "goto",
+        "target": "c3_s2"
+      },
+      "choiceResolvedIndex": null
+    },
+    {
+      "sectionId": "c3_s2",
+      "pageIdx": 0,
+      "isChapterOpener": false,
+      "pageType": "text",
+      "characterId": null,
+      "unlockCharacter": null,
+      "inlinePortrait": null,
+      "portraitCaption": null,
+      "location": "后山 · 断剑峡谷",
+      "paragraphs": [
+        "果然不出茶棚杂役所料！傍晚你拎着新剑行至返宗必经的断剑峡谷时，两旁密林里骤然跳出一条虎背熊腰的壮汉，恰是赵天霸身边最心狠手辣的狗腿子——炼气三层巅峰的【铁拳王虎】！",
+        "「林尘小贼，赵少爷说了，与其让你去论剑台丢人，不如今日就由我王虎把你两条胳膊卸下来当柴烧！」",
+        "话音刚落，王虎脚下青石炸裂，一对戴着精铁指虎的拳头裹着呼啸劲风直砸你面门！"
+      ],
+      "danmaku": [
+        "真剑修对决来了！炼气三层初续打三层巅峰，看操作！"
+      ],
+      "entryEffects": null,
+      "effectsApplied": false,
+      "annotation": null,
+      "end": null,
+      "choiceResolvedIndex": null
+    },
+    {
+      "sectionId": "c3_s2",
+      "pageIdx": 1,
+      "isChapterOpener": false,
+      "pageType": "text",
+      "characterId": null,
+      "unlockCharacter": null,
+      "inlinePortrait": null,
+      "portraitCaption": null,
+      "location": "后山 · 断剑峡谷",
+      "paragraphs": [
+        "你横起百锻玄铁剑仓促格挡，只听「铛」的一声巨响！炼气三层巅峰的霸道拳劲震得你连退五步，虎口微微发麻——若换成昨日那柄缺口铁剑，这一拳怕是已经震断剑身！",
+        "「少慌！」识海中曦月冷冽喝道，「这蠢货空有一身蛮力，每一次右拳重击前半息，左肩必定下沉半寸、左肋灵力会漏出足足三尺空门！别跟他拼力气，听风辨位——就是现在！」"
+      ],
+      "danmaku": null,
+      "entryEffects": null,
+      "effectsApplied": false,
+      "annotation": null,
+      "end": {
+        "type": "choice",
+        "choiceId": "ch3_wanghu",
+        "prompt": "铁拳王虎再度狂吼扑来，拳风压面，破招仅在半息之间！",
+        "options": [
+          {
+            "label": "听风辨位！趁他右拳沉肩半息，一记《拔剑术·听风》斜斩左肋空门！",
+            "tag": "听风破招",
+            "sub": "若已突破至炼气三层或装备百锻玄铁剑，可瞬间重创胜出！修为 +95，灵石 +60",
+            "percent": 64,
+            "reqCheck": {
+              "type": "realmOrSword",
+              "metText": "已满足 · 一剑破招",
+              "unmetText": "险中求胜"
+            },
+            "effects": {
+              "exp": 95,
+              "spiritStones": 60,
+              "reputation": 25,
+              "addItem": [
+                {
+                  "id": "breakthrough_pill",
+                  "qty": 1
+                }
+              ]
+            },
+            "nextSection": "c3_win_draw"
+          },
+          {
+            "label": "诱敌踩入碎石斜坡失衡，剑背敲腕将其生擒逼问旧案！",
+            "tag": "智取拷问",
+            "sub": "暗查真凶倾向 +2，搜出额外灵石 +75，修为 +90，获三年前伏击线索",
+            "percent": 29,
+            "effects": {
+              "truth": 2,
+              "exp": 90,
+              "spiritStones": 75,
+              "reputation": 20,
+              "addItem": [
+                {
+                  "id": "breakthrough_pill",
+                  "qty": 1
+                }
+              ]
+            },
+            "nextSection": "c3_win_trap"
+          },
+          {
+            "label": "怒火上涌，不听曦月指点直接运足真气与他铁拳硬碰硬",
+            "tag": "蛮力硬拼",
+            "sub": "以己之短攻敌之长，对方炼气三层巅峰拳劲绝非现在的你所能硬扛……",
+            "percent": 7,
+            "danger": true,
+            "nextSection": "c3_bad_fist"
+          }
+        ]
+      },
+      "choiceResolvedIndex": 2
+    },
+    {
+      "sectionId": "c3_bad_fist",
+      "pageIdx": 0,
+      "isChapterOpener": false,
+      "pageType": "text",
+      "characterId": null,
+      "unlockCharacter": null,
+      "inlinePortrait": null,
+      "portraitCaption": null,
+      "location": "后山 · 断剑峡谷",
+      "paragraphs": [
+        "你咽不下胸口那股恶气，放弃步法闪避，竟挥剑与王虎的双拳正面硬撼！",
+        "「蠢材！」曦月在识海怒骂半声，可炼气三层巅峰的狂暴拳劲已透剑而入，震得你右臂新续的经脉寸寸崩裂，整个人倒飞撞上岩壁，彻底失去了再战之力……"
+      ],
+      "danmaku": null,
+      "entryEffects": null,
+      "effectsApplied": false,
+      "annotation": null,
+      "end": {
+        "type": "badEnd",
+        "title": "硬拼败北 · 经脉再损",
+        "desc": "剑修之道贵在以巧破拙、以锋破坚！请催动残玉逆转时光，听剑魂指点破其空门。"
+      },
+      "choiceResolvedIndex": null
+    }
+  ],
+  "currentPageIndex": 4,
+  "completedChapters": [
+    "ch1"
+  ],
+  "urgeCount": 1284,
+  "hasUrged": false,
+  "realmIndex": 0,
+  "exp": 105,
+  "spiritStones": 30,
+  "reputation": 20,
+  "rage": 0,
+  "qingmeiScore": 2,
+  "truthScore": 0,
+  "unlockedEndings": [],
+  "equipped": {
+    "weapon": "rusty_sword",
+    "armor": "linen_robe",
+    "relic": "sword_box_jade"
+  },
+  "inventory": {
+    "rusty_sword": 1,
+    "linen_robe": 1,
+    "heal_pill": 2,
+    "sword_box_jade": 1,
+    "spirit_iron_sword": 1
+  },
+  "skills": {
+    "basic_sword": 1
+  },
+  "affinity": {
+    "suqingxue": 45,
+    "elderlu": 5,
+    "liuruyan": -35,
+    "xiyue": 10
+  },
+  "flags": {},
+  "choiceLog": {
+    "ch1_divorce": 0,
+    "ch3_wanghu": 2
+  },
+  "unlockedCharacters": [
+    "linchen",
+    "liuruyan",
+    "suqingxue"
+  ],
+  "hasNewGalleryAlert": true,
+  "rewindSnapshot": {
+    "currentChapterIndex": 2,
+    "bookPages": [
+      {
+        "sectionId": "c3_s1",
+        "pageIdx": 0,
+        "isChapterOpener": true,
+        "pageType": "text",
+        "characterId": null,
+        "unlockCharacter": null,
+        "inlinePortrait": null,
+        "portraitCaption": null,
+        "location": "山下 · 青云坊市",
+        "paragraphs": [
+          "次日清晨，青云山下坊市早已人声鼎沸。街道两侧青石铺地，叫卖低阶符箓、灵草与粗糙矿石的散修络绎不绝。",
+          "你径直避开金碧辉煌的赵氏兵阁，拐进坊市最角落一家烟火缭绕的铁匠铺。铺子主人是个独臂老铁匠，正懒洋洋地敲打着一截黑沉沉的铁胚。",
+          "「少侠，我这儿没有花哨带灵纹的贵货，就墙角那柄【百锻玄铁剑】最实在。」老人头也不抬地指了指木架，「千锤百炼去尽杂质的精铁，三十斤重，真气灌进去绝不发虚——看你虎口老茧像个真练剑的，收你十块灵石。」"
+        ],
+        "danmaku": [
+          "逛坊市淘兵器太有修仙那味儿了！"
+        ],
+        "entryEffects": null,
+        "effectsApplied": false,
+        "annotation": null,
+        "end": null,
+        "choiceResolvedIndex": null
+      },
+      {
+        "sectionId": "c3_s1",
+        "pageIdx": 1,
+        "isChapterOpener": false,
+        "pageType": "text",
+        "characterId": null,
+        "unlockCharacter": null,
+        "inlinePortrait": null,
+        "portraitCaption": null,
+        "location": "山下 · 青云坊市",
+        "paragraphs": [
+          "「买下它。」曦月忽然在识海里开口，「这剑虽然只是灵品下阶，胜在分量沉、剑脊厚实，正好拿来练你的拔剑爆发劲！可比那些只好看却一碰就卷刃的绣花剑强多了。」",
+          "你爽快付过十块灵石接过玄铁剑。剑身乌黑内敛，入手沉甸甸的仿佛与手臂血脉相连。刚走出铁匠铺没几步，茶棚旁两名外门杂役压低嗓门的闲谈却飘进了你耳中：",
+          "「听说了吗？王执事把下月外门抽签的木牌动了手脚，第一轮就要把那个姓林的废柴分给赵天霸！不过赵少爷嫌麻烦，好像先派了‘铁拳王虎’去半道教训他一顿呢……」",
+          {
+            "type": "system",
+            "text": "购入灵品法剑【百锻玄铁剑】！记得在灵玉珠【行囊】中点击装备，并顺手服用丹药准备突破！"
+          }
+        ],
+        "danmaku": null,
+        "entryEffects": {
+          "addItem": [
+            {
+              "id": "spirit_iron_sword",
+              "qty": 1
+            }
+          ],
+          "exp": 25
+        },
+        "effectsApplied": true,
+        "annotation": null,
+        "end": {
+          "type": "goto",
+          "target": "c3_s2"
+        },
+        "choiceResolvedIndex": null
+      },
+      {
+        "sectionId": "c3_s2",
+        "pageIdx": 0,
+        "isChapterOpener": false,
+        "pageType": "text",
+        "characterId": null,
+        "unlockCharacter": null,
+        "inlinePortrait": null,
+        "portraitCaption": null,
+        "location": "后山 · 断剑峡谷",
+        "paragraphs": [
+          "果然不出茶棚杂役所料！傍晚你拎着新剑行至返宗必经的断剑峡谷时，两旁密林里骤然跳出一条虎背熊腰的壮汉，恰是赵天霸身边最心狠手辣的狗腿子——炼气三层巅峰的【铁拳王虎】！",
+          "「林尘小贼，赵少爷说了，与其让你去论剑台丢人，不如今日就由我王虎把你两条胳膊卸下来当柴烧！」",
+          "话音刚落，王虎脚下青石炸裂，一对戴着精铁指虎的拳头裹着呼啸劲风直砸你面门！"
+        ],
+        "danmaku": [
+          "真剑修对决来了！炼气三层初续打三层巅峰，看操作！"
+        ],
+        "entryEffects": null,
+        "effectsApplied": false,
+        "annotation": null,
+        "end": null,
+        "choiceResolvedIndex": null
+      },
+      {
+        "sectionId": "c3_s2",
+        "pageIdx": 1,
+        "isChapterOpener": false,
+        "pageType": "text",
+        "characterId": null,
+        "unlockCharacter": null,
+        "inlinePortrait": null,
+        "portraitCaption": null,
+        "location": "后山 · 断剑峡谷",
+        "paragraphs": [
+          "你横起百锻玄铁剑仓促格挡，只听「铛」的一声巨响！炼气三层巅峰的霸道拳劲震得你连退五步，虎口微微发麻——若换成昨日那柄缺口铁剑，这一拳怕是已经震断剑身！",
+          "「少慌！」识海中曦月冷冽喝道，「这蠢货空有一身蛮力，每一次右拳重击前半息，左肩必定下沉半寸、左肋灵力会漏出足足三尺空门！别跟他拼力气，听风辨位——就是现在！」"
+        ],
+        "danmaku": null,
+        "entryEffects": null,
+        "effectsApplied": false,
+        "annotation": null,
+        "end": {
+          "type": "choice",
+          "choiceId": "ch3_wanghu",
+          "prompt": "铁拳王虎再度狂吼扑来，拳风压面，破招仅在半息之间！",
+          "options": [
+            {
+              "label": "听风辨位！趁他右拳沉肩半息，一记《拔剑术·听风》斜斩左肋空门！",
+              "tag": "听风破招",
+              "sub": "若已突破至炼气三层或装备百锻玄铁剑，可瞬间重创胜出！修为 +95，灵石 +60",
+              "percent": 64,
+              "reqCheck": {
+                "type": "realmOrSword",
+                "metText": "已满足 · 一剑破招",
+                "unmetText": "险中求胜"
+              },
+              "effects": {
+                "exp": 95,
+                "spiritStones": 60,
+                "reputation": 25,
+                "addItem": [
+                  {
+                    "id": "breakthrough_pill",
+                    "qty": 1
+                  }
+                ]
+              },
+              "nextSection": "c3_win_draw"
+            },
+            {
+              "label": "诱敌踩入碎石斜坡失衡，剑背敲腕将其生擒逼问旧案！",
+              "tag": "智取拷问",
+              "sub": "暗查真凶倾向 +2，搜出额外灵石 +75，修为 +90，获三年前伏击线索",
+              "percent": 29,
+              "effects": {
+                "truth": 2,
+                "exp": 90,
+                "spiritStones": 75,
+                "reputation": 20,
+                "addItem": [
+                  {
+                    "id": "breakthrough_pill",
+                    "qty": 1
+                  }
+                ]
+              },
+              "nextSection": "c3_win_trap"
+            },
+            {
+              "label": "怒火上涌，不听曦月指点直接运足真气与他铁拳硬碰硬",
+              "tag": "蛮力硬拼",
+              "sub": "以己之短攻敌之长，对方炼气三层巅峰拳劲绝非现在的你所能硬扛……",
+              "percent": 7,
+              "danger": true,
+              "nextSection": "c3_bad_fist"
+            }
+          ]
+        },
+        "choiceResolvedIndex": null
+      }
+    ],
+    "currentPageIndex": 3,
+    "exp": 105,
+    "spiritStones": 30,
+    "reputation": 20,
+    "rage": 0,
+    "qingmeiScore": 2,
+    "truthScore": 0,
+    "inventory": {
+      "rusty_sword": 1,
+      "linen_robe": 1,
+      "heal_pill": 2,
+      "sword_box_jade": 1,
+      "spirit_iron_sword": 1
+    },
+    "skills": {
+      "basic_sword": 1
+    },
+    "affinity": {
+      "suqingxue": 45,
+      "elderlu": 5,
+      "liuruyan": -35,
+      "xiyue": 10
+    },
+    "flags": {},
+    "choiceLog": {
+      "ch1_divorce": 0
+    }
+  }
+}

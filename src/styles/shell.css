@@ -1,0 +1,183 @@
+/* ==========================================================================
+   剑匣问道 · 主流翻页小说阅读器 & 灵玉剑匣抽屉样式
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#desktop-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 22% 18%, var(--accent-gold-soft), transparent 48%);
+}
+
+/* 移动端全屏 / 桌面端居中模拟小程序 */
+#app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-shell);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 520px) {
+  #app-shell {
+    height: min(880px, 95dvh);
+    margin-top: max(12px, 2.5dvh);
+    border-radius: 24px;
+    border: 1px solid var(--border-subtle);
+  }
+}
+
+.view {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.view.active {
+  display: flex;
+}
+
+/* ---------------- 通用顶部栏 & 印章 ---------------- */
+.mp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.mp-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-title {
+  font-family: var(--font-kaiti);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.mp-badge-beta {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border: 1px solid var(--border-subtle);
+}
+
+.mp-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-nav-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pill-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pill-btn.active {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border-color: var(--border-strong);
+}
+
+.wx-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--bg-capsule);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  user-select: none;
+}
+
+.wx-capsule.compact {
+  display: none;
+}
+
+@media (min-width: 390px) {
+  .wx-capsule.compact {
+    display: inline-flex;
+  }
+}
+
+.wx-divider {
+  width: 1px;
+  height: 11px;
+  background: var(--border-subtle);
+}
+
+.vermilion-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-cinnabar);
+  color: #fff6ed;
+  font-family: var(--font-kaiti);
+  font-weight: 700;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.seal-sm { width: 24px; height: 24px; font-size: 13px; }
+.seal-xs { width: 19px; height: 19px; font-size: 11px; }

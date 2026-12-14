@@ -1,0 +1,50 @@
+/* Elements that became native interactive controls during the React migration. */
+button { font-family: inherit; }
+.chapter-button { color: inherit; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent-jade); outline-offset: -2px; }
+button[aria-disabled=true] { opacity: .55; cursor: default; }
+.chapter-button { width: 100%; text-align: left; }
+.chapter-button .chapter-item-title, .chapter-button .chapter-item-sub,
+.gallery-card-name, .gallery-card-sub { display: block; }
+.chapter-button .chapter-badge { flex-shrink: 0; }
+.inline-portrait-card, .portrait-thumb-button, .gallery-card { padding: 0; text-align: left; }
+.portrait-thumb-button { border: 0; border-radius: 9px; background: none; flex-shrink: 0; display: flex; }
+.gallery-card > div { width: 100%; height: 100%; }
+.portrait-caption { font: 700 14px var(--font-kaiti); }
+.inline-portrait-fade > span:last-child { color: #f2d594; }
+.ending-badge { display: inline-block; margin-bottom: 6px; padding: 2px 8px; border-radius: 999px; background: var(--accent-jade-soft); color: var(--accent-jade); font-size: 11.5px; font-weight: 600; }
+.text-gold { color: var(--accent-gold); }
+.wide { width: 100%; }
+.wrap { flex-wrap: wrap; }
+.rpg-item-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.rpg-item-heading strong { font: 700 17px var(--font-kaiti); }
+.rpg-item-heading .num { font-size: 11.5px; }
+.realm-poetry { font: 12px var(--font-serif); color: var(--text-secondary); }
+.muted-small { font-size: 11px; color: var(--text-muted); }
+.realm-peak { text-align: center; color: var(--accent-gold); font-weight: 700; }
+.reader-menu-trigger { position: absolute; bottom: 24px; left: 12px; z-index: 26; clip-path: inset(50%); }
+.reader-menu-trigger:focus-visible { clip-path: none; background: var(--bg-glass); border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 10px; }
+
+/* Native modal dialogs: viewport top layer without changing the reader layout. */
+.overlay-dialog { inset: 0; border: 0; padding: 0; margin: auto; width: 100%; max-width: 430px; height: 100dvh; max-height: 100dvh; color: var(--text-primary); background: transparent; overflow: hidden; }
+.overlay-dialog::backdrop { background: rgba(10, 12, 14, .52); }
+.overlay-dialog .bottom-sheet { max-height: 76%; padding-bottom: env(safe-area-inset-bottom); }
+.overlay-dialog .sheet-body { min-height: 0; }
+.overlay-dialog .toast-container { z-index: 100; }
+@media (min-width: 520px) {
+  .overlay-dialog { height: min(880px, 95dvh); margin-top: max(12px, 2.5dvh); border-radius: 24px; }
+}
+.lightbox-dialog::backdrop { background: rgba(8, 10, 12, .74); }
+.lightbox-dialog .portrait-lightbox { background: transparent; backdrop-filter: none; pointer-events: none; }
+.lightbox-content { pointer-events: auto; max-height: min(92dvh, 100%); overflow-y: auto; }
+.lightbox-note { color: #d4af68; font-size: 12px; }
+.lightbox-name { font-size: clamp(16px, 5vw, 20px); letter-spacing: normal; }
+.confirm-overlay[open] { display: grid; place-items: center; }
+.confirm-card { width: calc(100% - 32px); max-width: 360px; max-height: 90%; overflow: auto; padding: 20px; border: 1px solid var(--border-strong); border-radius: 16px; background: var(--bg-elevated); box-shadow: var(--shadow-card); }
+.confirm-card h2 { margin: 0; font: 700 20px var(--font-kaiti); }
+.confirm-card p { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+.confirm-card .page-end-actions { justify-content: end; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .danmaku-layer { display: none; }
+}

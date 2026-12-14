@@ -1,0 +1,178 @@
+/* ---------------- 底部抽屉（太古剑匣 / 目录） ---------------- */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 14, 0.52);
+  z-index: 50;
+}
+
+.bottom-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 76%;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-strong);
+  border-radius: 18px 18px 0 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+  animation: sheetSlideUp 0.24s var(--ease-ink) both;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sheet-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-title-wrap h3 {
+  margin: 0;
+  font-family: var(--font-kaiti);
+  font-size: 16.5px;
+}
+
+.sheet-close-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sheet-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sheet-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px 4px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.sheet-tab-btn.active {
+  color: var(--accent-gold);
+  font-weight: 700;
+  border-bottom-color: var(--accent-gold);
+}
+
+.tab-red-dot-inline {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cinnabar);
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rpg-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.rpg-card-title {
+  font-family: var(--font-kaiti);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin: 0 0 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.stat-tile {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 8px;
+}
+
+.item-row:last-child { margin-bottom: 0; }
+.item-main { min-width: 0; flex: 1; }
+.item-name-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.item-name { font-size: 13.5px; font-weight: 700; }
+.item-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+
+.rarity-tag { font-size: 10px; padding: 1px 5px; border-radius: 4px; border: 1px solid currentColor; }
+.rarity-common { color: var(--rarity-common); }
+.rarity-spirit { color: var(--rarity-spirit); }
+.rarity-xuan { color: var(--rarity-xuan); }
+.rarity-earth { color: var(--rarity-earth); }
+
+.btn-mini {
+  border: 1px solid var(--border-strong);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-mini:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.affinity-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+  font-size: 13px;
+}
+
+.affinity-row:last-child { border-bottom: none; }
