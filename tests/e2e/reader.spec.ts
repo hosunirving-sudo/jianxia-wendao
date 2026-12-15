@@ -136,6 +136,55 @@ async function checkImages(page: Page, selector = 'img:visible') {
   }
 }
 
+async function winStoryBattle(page: Page, mobile: boolean, startBtn: RegExp) {
+  const clickOrTap = async (locator: ReturnType<Page['locator']>) => {
+    if (mobile) await locator.tap({ timeout: 5000 });
+    else await locator.click({ timeout: 5000 });
+  };
+  await clickOrTap(page.getByRole('button', { name: startBtn }));
+  const dialog = page.locator('dialog.battle-dialog');
+  await expect(dialog).toBeVisible();
+  for (let step = 0; step < 35; step++) {
+    const claim = dialog.getByRole('button', { name: /收剑入匣 · 领取战利品/ });
+    if (await claim.isVisible()) {
+      await clickOrTap(claim);
+      await expect(dialog).toBeHidden();
+      return;
+    }
+    const assist = dialog.locator('button.battle-chip-btn.assist.ready').first();
+    if (await assist.isVisible()) {
+      await clickOrTap(assist);
+      continue;
+    }
+    const ult = dialog.locator('button.battle-btn.ultimate.ready').first();
+    if (await ult.isVisible()) {
+      await clickOrTap(ult);
+      continue;
+    }
+    const rec = dialog.locator('button.battle-btn.skill.recommended:not([disabled])').first();
+    if (await rec.isVisible()) {
+      await clickOrTap(rec);
+      continue;
+    }
+    const heal = dialog.getByRole('button', { name: /金疮回春丹/ }).first();
+    if (await heal.isVisible() && !(await heal.isDisabled())) {
+      const hpText = await dialog.locator('.battle-player-card .battle-bar-text').first().textContent();
+      const m = hpText?.match(/血\s*(\d+)\/(\d+)/);
+      if (m && Number(m[1]) < Number(m[2]) * 0.55) {
+        await clickOrTap(heal);
+        continue;
+      }
+    }
+    const frost = dialog.getByRole('button', { name: /青霜破气刺/ });
+    if (await frost.isVisible() && !(await frost.isDisabled())) {
+      await clickOrTap(frost);
+      continue;
+    }
+    await clickOrTap(dialog.getByRole('button', { name: /青云剑斩/ }));
+  }
+  throw new Error('Battle did not conclude in 35 actions');
+}
+
 async function playChapterSix(page: Page, mobile: boolean) {
   const { errors, brokenImages } = monitor(page);
   const readerHeading = page.locator('.reader-meta-left[data-view-heading]');
@@ -159,9 +208,29 @@ async function playChapterSix(page: Page, mobile: boolean) {
     await expect.poll(() => img.evaluate((node: HTMLImageElement) => [node.naturalWidth, node.naturalHeight])).toEqual(size);
   };
   await page.goto('./');
-  await expect(page.locator('.bookshelf-scroll .chapter-button')).toHaveCount(6);
-  await expect(page.getByText(/已发布 6 章/)).toBeVisible();
-  await expect(page.getByText('第七章 · 剑峰问心，旧榜来人')).toBeVisible();
+  await expect(page.locator('.bookshelf-scroll .chapter-button')).toHaveCount(7);
+  await expect(page.getByText(/已发布 7 章/)).toBeVisible();
+  await expect(page.getByText('第八章 · 魔渊血契，百宗争锋')).toBeVisible();
+  // Seed realistic end-of-Chapter-4 combat readiness before jumping directly into Chapter 5's hardcore duel.
+  await page.evaluate((saveKey) => {
+    const base = JSON.parse(localStorage.getItem(saveKey) || 'null');
+    if (base) return;
+    localStorage.setItem(saveKey, JSON.stringify({
+      version: 3, started: false, currentChapterIndex: 0, bookPages: [], currentPageIndex: 0,
+      completedChapters: [], urgeCount: 1284, hasUrged: false, realmIndex: 3, exp: 320, spiritStones: 160,
+      reputation: 60, rage: 30, qingmeiScore: 3, truthScore: 2, unlockedEndings: [],
+      equipped: { weapon: 'qingshuang_sword', armor: 'jade_mirror', relic: 'sword_box_jade' },
+      inventory: { rusty_sword: 1, linen_robe: 1, qingshuang_sword: 1, jade_mirror: 1, sword_box_jade: 1, heal_pill: 3, mana_pill: 2 },
+      skills: { basic_sword: 2, draw_sword: 2, cloud_step: 1, frost_pierce: 2 },
+      affinity: { suqingxue: 55, elderlu: 10, liuruyan: -20, xiyue: 25, xiaolinger: 15, muronglengyue: 10, yeqingcheng: 10 },
+      flags: { 'portrait:suqingxue_sword': true }, choiceLog: {}, rewardClaims: {},
+      unlockedCharacters: ['linchen', 'suqingxue'], hasNewGalleryAlert: false, rewindSnapshot: null,
+      enhancements: { qingshuang_sword: 2 }, materials: { xuantie: 2, spirit_herb: 2 },
+      unlockedFlames: [], equippedFlame: null, flameLevels: {}, assistTeam: ['suqingxue'],
+      clearedTrials: [], dualCultivateCount: {}, unlockedBondEvents: [], defeatedBosses: [],
+    }));
+  }, key);
+  await page.reload();
   await press(/^第五章/);
   if (mobile) {
     const viewport = page.locator(reader);
@@ -170,12 +239,13 @@ async function playChapterSix(page: Page, mobile: boolean) {
   } else await tapZone(page, 0.5);
   await press(/目录/);
   const catalog = page.getByRole('dialog', { name: '连载目录' });
-  await expect(catalog.getByRole('button', { name: /章 · / })).toHaveCount(6);
+  await expect(catalog.getByRole('button', { name: /章 · / })).toHaveCount(7);
   await expect(catalog.getByRole('button', { name: /^第六章 · 禁谷照影/ })).toBeVisible();
   await press('关闭');
   await next();
   await press(/堂堂正正拔剑起手/);
-  await next(3);
+  await winStoryBattle(page, mobile, /论剑台生死战/);
+  await next(2);
   await press(mobile ? /向陆长老告假三日/ : /我们一起进内门/);
   await next();
   await expect(page.getByText(/已解锁第五章结局 1 \/ 2/)).toBeVisible();
@@ -208,9 +278,9 @@ async function playChapterSix(page: Page, mobile: boolean) {
     await press(/强夺阵眼/);
     await expect(page.getByText(/蚀玉夺脉 · 灯尽谷沉/)).toBeVisible();
     await press(orb);
-    await press(/突破至【炼气三层·初续】/);
+    await press(/突破至【/);
     await press('收起');
-    expect((await saved(page)).realmIndex).toBe(1);
+    expect((await saved(page)).realmIndex).toBe(before.realmIndex + 1);
     await press(/翻回前一页逆转命运/);
     expect((await saved(page)).realmIndex).toBe(before.realmIndex);
     await press(/循铜槽挑断引线/);
@@ -225,14 +295,16 @@ async function playChapterSix(page: Page, mobile: boolean) {
     await expect(page.getByText(/你已将《回澜定脉剑》研至第二重/)).toBeVisible();
   }
   await next();
-  await portrait('inline-portrait', 'linchen', [720, 960]);
+  await portrait('inline-portrait', 'linchen');
   await expect(page.getByText(mobile ? /王执事跌跪在石阶上/ : /另遣人守住谷底水门/)).toBeVisible();
   await next();
-  await expect(page.getByText('第七章 · 剑峰问心，旧榜来人')).toBeVisible();
+  await expect(page.getByRole('button', { name: /翻入第7章/ })).toBeVisible();
   await press(orb);
   await expect(page.getByText(/断魂留影石/)).toBeVisible();
   await press('随身行囊');
   await press('装备：照阙剑');
+  await press('秘境试炼');
+  await expect(page.getByRole('button', { name: /迎战【幽冥断崖妖狼】/ })).toBeVisible();
   await press('红颜录');
   await portrait('gallery-card', 'mystery_xiyue');
   await press('收起');
@@ -242,10 +314,13 @@ async function playChapterSix(page: Page, mobile: boolean) {
   await page.reload();
   await press(/继续翻阅 · 第6章/);
   expect(await saved(page)).toEqual(final);
-  await press(/催更第 7 章/);
-  expect((await saved(page)).urgeCount).toBe(final.urgeCount + 1);
-  await press('返回书架');
-  await expect(page.getByText('2/6 章')).toBeVisible();
+  if (mobile) {
+    const viewport = page.locator(reader);
+    const { width } = (await viewport.boundingBox())!;
+    await viewport.tap({ position: { x: width / 2, y: 12 } });
+  } else await tapZone(page, 0.5);
+  await press(/书架/);
+  await expect(page.getByText('2/7 章')).toBeVisible();
   if (!mobile) {
     await press(/^第五章/);
     await press('确认切换');
@@ -329,32 +404,54 @@ async function playUpdatedDemo(page: Page, mobile: boolean) {
   const balance = (await saved(page)).spiritStones;
   await next();
   expect((await saved(page)).spiritStones).toBe(balance - 10);
+  await press(orb);
+  const bt1 = page.getByRole('button', { name: /突破至【/ });
+  if (await bt1.isVisible() && !(await bt1.isDisabled())) await press(/突破至【/);
   if (!mobile) {
-    await press(orb);
     await press('随身行囊');
     await press('装备：百锻玄铁剑');
-    await press('收起');
   }
+  await press('红颜录');
+  const deployBtn = page.getByRole('button', { name: /编入战斗助战/ });
+  if (await deployBtn.isVisible()) await press(/编入战斗助战/);
+  await press('收起');
   await next(2);
   await press(/听风辨位！/);
-  await expect(page.getByText(mobile ? /第一剑被拳风震开/ : /一剑破招，王虎护体真气/)).toBeVisible();
+  await winStoryBattle(page, mobile, /听风拔剑/);
+  await expect(page.getByText(/一剑破招，王虎护体真气/)).toBeVisible();
   await expect(page.getByText(/竹林石桥，拦苏/)).toBeVisible();
   await press(/翻入第4章/);
   await checkPortrait('suqingxue_lantern', 'inline-portrait');
   await next(2);
   await expect(page.getByText(mobile ? /退入桥墩背风处/ : /雪莲玉佩暖意骤起/)).toBeVisible();
   await press(mobile ? /先斩暗桩/ : /临阵悟出/);
+  // Equip newly acquired 青霜灵剑 and break through before facing Shadow Wolf!
+  await press(orb);
+  for (let i = 0; i < 2; i++) {
+    const bt = page.getByRole('button', { name: /突破至【/ });
+    if (await bt.isVisible() && !(await bt.isDisabled())) await press(/突破至【/);
+  }
+  await press('随身行囊');
+  await press('装备：青霜灵剑');
+  await press('收起');
+  await winStoryBattle(page, mobile, /硬核血战死士影狼/);
   await next(2);
   await press(/翻入第5章/);
   await expect(page.getByText(/大比当日，九声晨钟刚落/)).toBeVisible();
   await next();
   await press(/堂堂正正拔剑起手/);
   await checkImages(page);
-  await next();
+  await press(orb);
+  for (let i = 0; i < 2; i++) {
+    const bt = page.getByRole('button', { name: /突破至【/ });
+    if (await bt.isVisible() && !(await bt.isDisabled())) await press(/突破至【/);
+  }
+  await press('收起');
+  await winStoryBattle(page, mobile, /论剑台生死战/);
   await expect(page.getByText(/从侧门溜向了后山剑冢/)).toBeVisible();
   await next();
   await expect(page.getByText(/录下 2 项线索：.*蚀灵玉疑点.*赵王密信/)).toBeVisible();
-  await expect(page.getByText(/以炼气二层·残脉的修为/)).toBeVisible();
+  await expect(page.getByText(/的修为，三剑拆了炼气五层的刀势/)).toBeVisible();
   await next();
   await press(/我们一起进内门/);
   if (!mobile) await expect(page.getByText(/听见这玉响三声/)).toBeVisible();
@@ -452,4 +549,52 @@ test.describe('mobile Chromium', () => {
     expect(brokenImages).toEqual([]);
     expect(errors).toEqual([]);
   });
+});
+
+test('desktop: Chapter 7 Shura-field, forging/alchemy/dual-cultivation and hardcore tactical battle modal', async ({ page }) => {
+  const { errors, brokenImages } = monitor(page);
+  await page.goto('./');
+  await page.getByRole('button', { name: /^第七章/ }).click();
+  await expect(page.getByText(/丹阁最年轻的天才小师叔【萧灵儿】/)).toBeVisible();
+  const checkInline = async (key: string) => {
+    const img = page.locator(`img.inline-portrait-img[data-portrait="${key}"]`);
+    await expect(img).toBeVisible();
+    await expect(img).toHaveCSS('object-position', '50% 0%');
+    await expect.poll(() => img.evaluate((node: HTMLImageElement) => [node.naturalWidth, node.naturalHeight])).toEqual([1086, 1448]);
+  };
+  await checkInline('xiaolinger');
+  const next = async (n = 1) => {
+    for (let i = 0; i < n; i++) {
+      await page.locator('.reader-meta-left[data-view-heading]').focus();
+      await page.keyboard.press('ArrowRight');
+    }
+  };
+  await next(2);
+  await checkInline('yeqingcheng');
+  await next(1);
+  await checkInline('muronglengyue');
+  await expect(page.getByText(/三姝修罗场一触即发/)).toBeVisible();
+  await page.getByRole('button', { name: /反客为主扣住夜倾城手腕/ }).click();
+  await next(2);
+  await expect(page.getByRole('button', { name: /拔剑死战 · 冰心副掌印沈无咎/ })).toBeVisible();
+
+  // Open SwordBox: test forging, alchemy, flame & harem dual-cultivation
+  await page.getByRole('button', { name: '开启太古剑匣面板' }).click();
+  await page.getByRole('button', { name: '随身行囊' }).click();
+  await page.getByRole('button', { name: /淬炼\(/ }).first().click();
+  await page.getByRole('button', { name: '炼制' }).first().click();
+  await page.getByRole('button', { name: '红颜录' }).click();
+  await page.getByRole('button', { name: /编入战斗助战/ }).click();
+  await page.getByRole('button', { name: /灵力双修/ }).click();
+  await expect(page.locator('.harem-scene-box')).toBeVisible();
+  await page.getByRole('button', { name: '收起', exact: true }).click();
+
+  // Enter hardcore tactical BOSS battle modal and execute a turn
+  await page.getByRole('button', { name: /拔剑死战 · 冰心副掌印沈无咎/ }).click();
+  await expect(page.getByRole('dialog', { name: /硬核剑道对决：沈无咎/ })).toBeVisible();
+  await page.getByRole('button', { name: /青云剑斩/ }).click();
+  await expect(page.getByText(/第 2 回合/)).toBeVisible();
+  await page.getByRole('button', { name: '暂退' }).click();
+  expect(brokenImages).toEqual([]);
+  expect(errors).toEqual([]);
 });

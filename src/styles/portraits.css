@@ -116,11 +116,19 @@
   display: block;
 }
 
-/* 提灯与曦月的头饰靠近原图顶边，横裁从顶端开始。 */
+/* 头饰靠近原图顶边的立绘，页内横卡从顶端开裁。 */
 .inline-portrait-card:has([data-portrait='suqingxue_lantern']) { height: 224px; }
+.inline-portrait-card:has([data-portrait='xiaolinger']),
+.inline-portrait-card:has([data-portrait='muronglengyue']),
+.inline-portrait-card:has([data-portrait='yeqingcheng']) { height: 212px; }
+.inline-portrait-card:has([data-portrait='linchen']),
 .inline-portrait-card:has([data-portrait='mystery_xiyue']) { height: 200px; }
+.inline-portrait-img[data-portrait='linchen'],
 .inline-portrait-img[data-portrait='suqingxue_lantern'],
-.inline-portrait-img[data-portrait='mystery_xiyue'] { object-position: center top; }
+.inline-portrait-img[data-portrait='mystery_xiyue'],
+.inline-portrait-img[data-portrait='xiaolinger'],
+.inline-portrait-img[data-portrait='muronglengyue'],
+.inline-portrait-img[data-portrait='yeqingcheng'] { object-position: center top; }
 
 .inline-portrait-fade {
   position: absolute;

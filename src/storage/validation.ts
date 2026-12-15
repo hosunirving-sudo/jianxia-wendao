@@ -1,10 +1,11 @@
 import { isPortraitKey, portraitFlag } from '../assets/portraits';
 import { CHARACTERS, ITEMS, REALMS, SKILLS } from '../content/catalog';
+import { ENEMIES, MATERIALS, SWORD_FLAMES } from '../content/cultivation';
 import { chapters, pageFromDef, resolveParagraphs, sectionAt } from '../engine/reading';
 import { choiceClaim, pageClaim } from '../engine/rewards';
-import { slots } from '../engine/rpg';
+import { MAX_ENHANCE_LEVEL, MAX_FLAME_LEVEL, slots } from '../engine/rpg';
 import { requirementTypes } from '../engine/types';
-import type { Chapter, Equipment, RewindSnapshot, SavedPage, SaveV3 } from '../engine/types';
+import type { Chapter, Counts, Equipment, RewindSnapshot, SavedPage, SaveV3 } from '../engine/types';
 
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const text = (value: unknown): value is string => typeof value === 'string';
@@ -26,7 +27,9 @@ const effects = (value: unknown) => record(value)
   && optional(value.addItem, (items) => Array.isArray(items) && items.every((item) => record(item) && known(item.id, ITEMS) && optional(item.qty, positive)))
   && optional(value.unlockSkill, (skills) => strings(skills) && skills.every((id) => known(id, SKILLS)))
   && optional(value.affinity, (affinity) => dictionary(affinity, number))
-  && optional(value.flags, (flags) => dictionary(flags, flag));
+  && optional(value.flags, (flags) => dictionary(flags, flag))
+  && optional(value.materials, (mats) => dictionary(mats, (qty, id) => known(id, MATERIALS) && positive(qty)))
+  && optional(value.unlockFlame, (flames) => strings(flames) && flames.every((id) => known(id, SWORD_FLAMES)));
 
 const endingIds = new Set(chapters.flatMap((chapter) => Object.values(chapter.sections)
   .flatMap(({ end }) => end.type === 'chapterEnd' && end.endingId ? [end.endingId] : [])));
@@ -52,6 +55,7 @@ function pageEnd(value: unknown, chapter: Chapter, expected: string | null) {
   const target = (id: unknown) => text(id) && Boolean(sectionAt(chapter, id));
   switch (value.type) {
     case 'goto': return target(value.target);
+    case 'battle': return known(value.battleId, ENEMIES) && target(value.nextSection) && optional(value.buttonLabel, text);
     case 'badEnd': return text(value.title) && text(value.desc);
     case 'chapterEnd': return optional(value.cliffhanger, text) && optional(value.isLatestPublished, flag)
       && optional(value.endingId, (id) => text(id) && endingIds.has(id)) && optional(value.endingTitle, text);
@@ -103,8 +107,10 @@ function progress(value: unknown): value is RewindSnapshot {
     if (!entry.end) {
       if (next.sectionId !== entry.sectionId || next.pageIdx !== entry.pageIdx + 1) return false;
     } else {
-      const target = entry.end.type === 'goto' ? entry.end.target : entry.end.type === 'choice' && entry.choiceResolvedIndex !== null
-        ? entry.end.options[entry.choiceResolvedIndex]?.nextSection : null;
+      const target = entry.end.type === 'goto' ? entry.end.target
+        : entry.end.type === 'battle' ? entry.end.nextSection
+          : entry.end.type === 'choice' && entry.choiceResolvedIndex !== null
+            ? entry.end.options[entry.choiceResolvedIndex]?.nextSection : null;
       if (next.pageIdx !== 0 || next.sectionId !== target) return false;
     }
   }
@@ -121,8 +127,6 @@ function migrateLegacy(state: SaveV3, progress: RewindSnapshot): RewindSnapshot 
   const flags = { ...progress.flags };
   if (progress.choiceLog.ch1_divorce === 1) flags.hasJadeClue = true;
   if (progress.choiceLog.ch3_wanghu === 1) flags.hasWangHuTestimony = true;
-  // An old save can remember only the last choice, even after revisiting. Infer one-time
-  // settlements from recorded choices, chapter clears and saved visit markers; never re-charge purchases.
   const rewardClaims = { ...progress.rewardClaims };
   for (const [id, index] of Object.entries(progress.choiceLog)) {
     if (choices.get(id)?.[index]?.effects) rewardClaims[choiceClaim(id)] = true;
@@ -164,6 +168,17 @@ export function validatedSave(value: unknown): SaveV3 | null {
     || !strings(value.unlockedEndings) || !value.unlockedEndings.every((id) => endingIds.has(id))
     || !strings(value.unlockedCharacters) || !value.unlockedCharacters.every(character) || !flag(value.hasNewGalleryAlert)) return null;
 
+  if (!optional(value.enhancements, (v) => dictionary(v, (lvl, id) => known(id, ITEMS) && integer(lvl) && lvl <= MAX_ENHANCE_LEVEL))) return null;
+  if (!optional(value.materials, (v) => dictionary(v, (qty, id) => known(id, MATERIALS) && positive(qty)))) return null;
+  if (!optional(value.unlockedFlames, (v) => strings(v) && v.every((id) => known(id, SWORD_FLAMES)))) return null;
+  if (!optional(value.equippedFlame, (v) => v === null || known(v, SWORD_FLAMES))) return null;
+  if (!optional(value.flameLevels, (v) => dictionary(v, (lvl, id) => known(id, SWORD_FLAMES) && positive(lvl) && lvl <= MAX_FLAME_LEVEL))) return null;
+  if (!optional(value.assistTeam, (v) => strings(v) && v.length <= 2 && v.every(character))) return null;
+  if (!optional(value.clearedTrials, (v) => strings(v) && v.every((id) => known(id, ENEMIES)))) return null;
+  if (!optional(value.dualCultivateCount, (v) => dictionary(v, (n, id) => known(id, CHARACTERS) && integer(n)))) return null;
+  if (!optional(value.unlockedBondEvents, strings)) return null;
+  if (!optional(value.defeatedBosses, (v) => strings(v) && v.every((id) => known(id, ENEMIES)))) return null;
+
   let rewindSnapshot: RewindSnapshot | null = null;
   if (value.rewindSnapshot !== null) {
     const snapshot = value.rewindSnapshot;
@@ -181,10 +196,22 @@ export function validatedSave(value: unknown): SaveV3 | null {
   const { currentChapterIndex, bookPages, currentPageIndex, exp, spiritStones, reputation, rage,
     qingmeiScore, truthScore, inventory, skills, affinity, flags, choiceLog, started, completedChapters,
     urgeCount, hasUrged, realmIndex, unlockedEndings, equipped, unlockedCharacters, hasNewGalleryAlert, rewardClaims } = value;
-  const state: SaveV3 = { version: 3, currentChapterIndex, bookPages, currentPageIndex, exp, spiritStones, reputation, rage,
+  const state: SaveV3 = {
+    version: 3, currentChapterIndex, bookPages, currentPageIndex, exp, spiritStones, reputation, rage,
     qingmeiScore, truthScore, inventory, skills, affinity, flags, choiceLog, started, completedChapters,
     urgeCount, hasUrged, realmIndex, unlockedEndings, equipped, unlockedCharacters, hasNewGalleryAlert,
-    rewardClaims: rewardClaims ?? {}, rewindSnapshot };
+    rewardClaims: rewardClaims ?? {}, rewindSnapshot,
+    enhancements: (value.enhancements as Counts | undefined) ?? {},
+    materials: (value.materials as Counts | undefined) ?? {},
+    unlockedFlames: (value.unlockedFlames as string[] | undefined) ?? [],
+    equippedFlame: (value.equippedFlame as string | null | undefined) ?? null,
+    flameLevels: (value.flameLevels as Counts | undefined) ?? {},
+    assistTeam: (value.assistTeam as string[] | undefined) ?? [],
+    clearedTrials: (value.clearedTrials as string[] | undefined) ?? [],
+    dualCultivateCount: (value.dualCultivateCount as Counts | undefined) ?? {},
+    unlockedBondEvents: (value.unlockedBondEvents as string[] | undefined) ?? [],
+    defeatedBosses: (value.defeatedBosses as string[] | undefined) ?? [],
+  };
   if (!rewardClaims) {
     Object.assign(state, migrateLegacy(state, state));
     if (rewindSnapshot) state.rewindSnapshot = migrateLegacy(state, rewindSnapshot);
@@ -194,9 +221,6 @@ export function validatedSave(value: unknown): SaveV3 | null {
     state.unlockedCharacters = [...new Set([...state.unlockedCharacters, ...additions])];
     if (seenXiyue) state.flags[portraitFlag('mystery_xiyue')] = true;
   }
-  // A five-chapter release may have serialized the old terminal card and
-  // system paragraph (including the invitation to urge Chapter 6). Refresh
-  // that copy only; keep resolved narrative, XP and branching history intact.
   if (chapters[state.currentChapterIndex].id === 'ch5') {
     state.bookPages = state.bookPages.map((saved) => {
       if (saved.end?.type !== 'chapterEnd' || !saved.end.endingId) return saved;

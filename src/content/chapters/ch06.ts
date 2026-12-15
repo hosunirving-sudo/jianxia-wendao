@@ -213,7 +213,7 @@ const chapter: Chapter = {
             (state) => state.choiceLog.ch6_tide === 0
               ? '陆苍穹令两名杂役先去治伤，另遣人守住谷底水门：「王执事逃不出宗门。留影拓成三份，两峰各持一份，第三份交执法堂。」'
               : '王执事跌跪在石阶上，终于认了那句「留他一口气」是谁下的令。陆苍穹却不许旁人靠近他：「好好活着。去了执法堂，你还得当面再说一遍。」',
-            '封谷令没有人再念。你转过身，才发觉曦月已不能在晨光里留住影子。她靠回玉中，声音很轻：「守得还行。下一回，手别抖。」',
+            '封谷令没有人再念。你转过身，才发觉晨光中曦月的黑金裙摆正像燃尽的星火般寸寸消散。她强撑着最后一丝凝实之躯贴近你耳畔，冰冷唇瓣轻掠你眉心渡入一缕太古剑元，声音轻得发颤：「守得还行。下一回，手别抖。」石阶旁，刚安顿好杂役回头的苏清雪将这一幕尽收眼底，握着灯柄的指尖蓦然收紧到发白。',
           ],
           entryEffects: { flags: { hasValleyEcho: true } },
         },
@@ -225,12 +225,16 @@ const chapter: Chapter = {
             '名帖上只写着两行字。第一行是「林尘，明日来问心」。第二行，是你父母当年留在残玉背面、从未让外人看过的落款。',
             { type: 'system', text: '【照阙剑】已收入行囊，获修为 +90、灵石 +60、声望 +35；炼气五层圆满后，可在太古剑匣突破至炼气六层·凝罡。' },
           ],
-          entryEffects: { addItem: [{ id: 'valley_sword', qty: 1 }], exp: 90, spiritStones: 60, reputation: 35, affinity: { elderlu: 12 } },
+          entryEffects: {
+            addItem: [{ id: 'valley_sword', qty: 1 }, { id: 'love_gift', qty: 1 }],
+            materials: { xuantie: 3, beast_core: 2, flame_shard: 1 },
+            exp: 90, spiritStones: 60, reputation: 35, affinity: { elderlu: 12 },
+          },
         },
       ],
       end: {
         type: 'chapterEnd',
-        cliffhanger: '禁谷的留影可以作证。可问心殿认的是剑心——明日沈无咎要当众问的，偏是你父母留下的那把锁。',
+        cliffhanger: '禁谷的留影可以作证。可问心殿认的是剑心——明日沈无咎要当众问的，偏是你父母留下的那把锁。丹阁、剑峰与魔渊的目光，也已悄然齐聚在你身上。',
       },
     },
   },

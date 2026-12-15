@@ -39,6 +39,9 @@ export function createInitialState(): SaveV3 {
       elderlu: 5,
       liuruyan: -20,
       xiyue: 10,
+      xiaolinger: 15,
+      muronglengyue: 10,
+      yeqingcheng: 10,
     },
     flags: {},
     choiceLog: {},
@@ -46,5 +49,19 @@ export function createInitialState(): SaveV3 {
     unlockedCharacters: ['linchen'],
     hasNewGalleryAlert: false,
     rewindSnapshot: null,
+
+    enhancements: {},
+    materials: {
+      xuantie: 2,
+      spirit_herb: 2,
+    },
+    unlockedFlames: [],
+    equippedFlame: null,
+    flameLevels: {},
+    assistTeam: [],
+    clearedTrials: [],
+    dualCultivateCount: {},
+    unlockedBondEvents: [],
+    defeatedBosses: [],
   };
 }

@@ -39,6 +39,7 @@ export function transition(previous: SaveV3, action: GameAction): Transition {
         return entered('next');
       }
       if (page.end?.type === 'choice') return same('请先在本页末尾做出抉择');
+      if (page.end?.type === 'battle') return same('请先拔剑迎战，击败眼前强敌');
       if (page.end?.type === 'badEnd') return same('请先催动太古剑匣逆转命运');
       return same();
     case 'prev':
@@ -60,9 +61,21 @@ export function transition(previous: SaveV3, action: GameAction): Transition {
       if (!state.hasNewGalleryAlert) return same();
       state.hasNewGalleryAlert = false;
       return { state, notices: [] };
+    case 'finishBattle': {
+      const result = applyRpgAction(state, action);
+      const notices = result.notices ?? (result.notice ? [result.notice] : []);
+      if (action.victory && page?.end?.type === 'battle' && page.end.battleId === action.enemyId) {
+        if (state.currentPageIndex + 1 >= state.bookPages.length && appendSection(state, page.end.nextSection, `⚔️ 硬核破敌 · 斩落强敌`)) {
+          state.currentPageIndex++;
+          return moved('next', ...notices, ...activatePage(state));
+        }
+      }
+      return { state: result.changed ? state : previous, notices };
+    }
     default: {
       const result = applyRpgAction(state, action);
-      return { state: result.changed ? state : previous, notices: result.notice ? [result.notice] : [] };
+      const notices = result.notices ?? (result.notice ? [result.notice] : []);
+      return { state: result.changed ? state : previous, notices };
     }
   }
 }

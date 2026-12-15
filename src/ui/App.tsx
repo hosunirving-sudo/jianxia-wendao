@@ -6,6 +6,7 @@ import type { Direction } from '../engine/types';
 import { createPersistence, getBrowserStorage } from '../storage';
 import type { FontSize, Theme } from '../storage';
 import { Bookshelf } from './Bookshelf';
+import { BattleModal } from './BattleModal';
 import { Reader } from './Reader';
 import { Catalog, ConfirmDialog, Lightbox, ToastLayer, Toasts } from './Overlays';
 import type { Art, Confirmation, Notice } from './Overlays';
@@ -24,6 +25,7 @@ export function App() {
   const [view, setView] = useState<View>('bookshelf');
   const [motion, setMotion] = useState<{ id: number; direction: Direction }>({ id: 0, direction: 'none' });
   const [drawer, setDrawer] = useState<DrawerName | null>(null);
+  const [battleEnemyId, setBattleEnemyId] = useState<string | null>(null);
   const [art, setArt] = useState<Art | null>(null);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [notices, setNotices] = useState<Notice[]>([]);
@@ -126,19 +128,30 @@ export function App() {
     persistence.setFontSize(value);
   }
 
-  const layer = confirmation ? 'confirm-overlay' : art ? 'lightbox-dialog' : drawer ? 'drawer-dialog' : 'app';
+  const layer = confirmation ? 'confirm-overlay' : battleEnemyId ? 'battle-dialog' : art ? 'lightbox-dialog' : drawer ? 'drawer-dialog' : 'app';
+  function startBattle(enemyId: string) {
+    setDrawer(null);
+    setBattleEnemyId(enemyId);
+  }
   return <ToastLayer.Provider value={{ notices, layer }}>
     <div id="desktop-backdrop" aria-hidden="true" />
     <div id="app-shell" ref={shell}>
       {view === 'bookshelf' ? <Bookshelf state={state} theme={theme} onTheme={changeTheme}
         onOpen={openChapter} onReset={confirmReset} onUrge={() => act({ type: 'urge' })} /> :
         <Reader state={state} theme={theme} fontSize={fontSize} danmaku={danmaku} motion={motion}
-          blocked={Boolean(drawer || art || confirmation)} act={act} onTheme={changeTheme} onFontSize={changeFontSize}
+          blocked={Boolean(drawer || art || confirmation || battleEnemyId)} act={act} onTheme={changeTheme} onFontSize={changeFontSize}
           onDanmaku={() => setDanmaku((enabled) => !enabled)} onArt={(key) => setArt({ key, kind: 'portrait' })}
+          onStartBattle={startBattle}
           onSwordBox={() => setDrawer('swordbox')} onCatalog={() => setDrawer('catalog')} onShelf={() => show('bookshelf')}
           onContinue={continueChapter} onReplay={() => act({ type: 'revisitEndingFork' })} />}
       {drawer === 'catalog' && <Catalog state={state} onOpen={openChapter} onRestart={confirmRestart} onClose={() => setDrawer(null)} />}
-      {drawer === 'swordbox' && <SwordBox state={state} act={act} onArt={setArt} onClose={() => setDrawer(null)} />}
+      {drawer === 'swordbox' && <SwordBox state={state} act={act} onArt={setArt} onStartBattle={startBattle} onClose={() => setDrawer(null)} />}
+      {battleEnemyId && <BattleModal enemyId={battleEnemyId} state={state} onFinish={(victory, consumedItems, openSwordBox) => {
+        const id = battleEnemyId;
+        setBattleEnemyId(null);
+        act({ type: 'finishBattle', enemyId: id, victory, consumedItems });
+        if (openSwordBox) setDrawer('swordbox');
+      }} />}
       {art && <Lightbox art={art} state={state} onClose={() => setArt(null)} onUrge={() => { act({ type: 'urge' }); setArt(null); }} />}
       {confirmation && <ConfirmDialog confirmation={confirmation} onClose={() => setConfirmation(null)} />}
       {layer === 'app' && <Toasts notices={notices} />}

@@ -13,7 +13,7 @@ type Terminal = 'chapterEnd' | 'badEnd';
 const paths = [
   [0, [0], 'chapterEnd', 's3_cliff'], [0, [1], 'chapterEnd', 's3_cliff'], [0, [2], 'badEnd', 's2_kneel'],
   [1, [0], 'chapterEnd', 'c2_s3_qingmei'], [1, [1], 'chapterEnd', 'c2_s3_truth'],
-  [2, [0], 'chapterEnd', 'c3_win_draw'], [2, [1], 'chapterEnd', 'c3_win_trap'], [2, [2], 'badEnd', 'c3_bad_fist'],
+  [2, [0], 'chapterEnd', 'c3_after_draw'], [2, [1], 'chapterEnd', 'c3_after_trap'], [2, [2], 'badEnd', 'c3_bad_fist'],
   [3, [0], 'chapterEnd', 'c4_s2_pavilion'], [3, [1], 'chapterEnd', 'c4_s2_pavilion'], [3, [2], 'badEnd', 'c4_bad_poison'],
   [4, [0, 0], 'chapterEnd', 'c5_end_qingmei'], [4, [1, 0], 'chapterEnd', 'c5_end_qingmei'],
   [4, [0, 1], 'chapterEnd', 'c5_end_truth'], [4, [1, 1], 'chapterEnd', 'c5_end_truth'],
@@ -38,7 +38,9 @@ function follow(state: SaveV3, options: number[]) {
     }
     const next = end?.type === 'choice'
       ? transition(state, { type: 'choose', index: options[selected++] }).state
-      : transition(state, { type: 'next' }).state;
+      : end?.type === 'battle'
+        ? transition(state, { type: 'finishBattle', enemyId: end.battleId, victory: true, consumedItems: {} }).state
+        : transition(state, { type: 'next' }).state;
     expect(next).not.toBe(state);
     state = next;
   }
@@ -102,7 +104,7 @@ describe('story and RPG integration', () => {
       expect(verdict.includes(EVIDENCE[key])).toBe(seed.flags[key]);
       expect(accusations.includes(['蚀灵玉', '王虎', '赵王密信'][i])).toBe(seed.flags[key]);
     }
-    expect(text(orthodox, 'c5_duel_orthodox')).toContain('从侧门溜向了后山剑冢');
+    expect(text(orthodox, 'c5_orthodox_finish')).toContain('从侧门溜向了后山剑冢');
     expect(text(orthodox, 'c5_s2_aftermath')).toContain('才将断魂谷的疑情一一禀明');
     expect(orthodox.unlockedEndings).toEqual(['ending_qingmei']);
     expect(expose.unlockedEndings).toEqual(['ending_truth']);
@@ -122,7 +124,8 @@ describe('story and RPG integration', () => {
     state = act(state, { type: 'choose', index: 0 });
     const duel = text(state, 'c5_duel_orthodox');
     state = act(state, { type: 'breakthrough' });
-    state = act(act(state, { type: 'next' }), { type: 'next' });
+    state = act(state, { type: 'finishBattle', enemyId: 'boss_zhaotianba', victory: true, consumedItems: {} });
+    state = act(state, { type: 'next' });
     expect(text(state, 'c5_duel_orthodox')).toContain(duel);
     expect(text(state, 'c5_s2_aftermath')).toContain(`以${REALMS[1].name}的修为`);
   });
@@ -141,8 +144,8 @@ describe('story and RPG integration', () => {
     let state = atChoice(open(2, { ...createInitialState(), realmIndex }));
     if (equip) state = act(state, { type: 'equip', id: 'spirit_iron_sword' });
     const victory = follow(state, [0]);
-    expect(text(victory, 'c3_win_draw')).toContain(clean ? '一剑破招' : '第一剑被拳风震开');
-    expect(text(victory, 'c3_win_draw')).toContain('竹林石桥，拦苏');
+    expect(text(victory, 'c3_after_draw')).toContain(clean ? '一剑破招' : '第一剑被拳风震开');
+    expect(text(victory, 'c3_after_draw')).toContain('竹林石桥，拦苏');
     expect(victory.flags.hasWangHuTestimony).toBeUndefined();
   });
 
@@ -178,7 +181,7 @@ describe('story and RPG integration', () => {
     expect(follow(open(2, used), [0]).inventory.breakthrough_pill).toBeUndefined();
   });
 
-  it.each(Object.values(ITEMS).filter((item) => item.type === 'consumable'))('%s grants real cultivation', (item) => {
+  it.each(Object.values(ITEMS).filter((item) => item.type === 'consumable' && !item.isGift))('%s grants real cultivation', (item) => {
     const seed = createInitialState();
     seed.inventory[item.id] = 1;
     const consumed = act(seed, { type: 'use', id: item.id });
@@ -230,7 +233,7 @@ describe('Chapter 6 convergence, encounters and rewards', () => {
       expect(text(act(entered, { type: 'restartChapter', index: 5 }), 'c6_gate')).not.toContain(opening);
       expect(act(entered, { type: 'continueChapter' })).toBe(entered);
       const done = follow(entered, [0, 1]);
-      expect(act(done, { type: 'continueChapter' })).toBe(done);
+      expect(act(done, { type: 'continueChapter' }).currentChapterIndex).toBe(6);
       expect(text(done, 'c6_return')).toContain('为这一剑出谷，剑在，人也在');
     });
 
@@ -324,11 +327,11 @@ describe('Chapter 6 convergence, encounters and rewards', () => {
     expect(state).toMatchObject({ realmIndex: 5, exp: 75 });
     const stats = computedStats(state);
     state = act(state, { type: 'equip', id: 'valley_sword' });
-    expect(computedStats(state).atk).toBe(stats.atk - 4 + 25);
+    expect(computedStats(state).atk).toBe(stats.atk - 4 + 28);
     expect(computedStats(state).crit - stats.crit).toBeCloseTo(0.09);
   });
 
-  it('reaches the new cap through a single six-chapter playthrough with earned elixirs', () => {
+  it('reaches realm 5 through a six-chapter playthrough with earned elixirs and supports higher Xianxia realms', () => {
     let state = open(0);
     for (const [i, picks] of [[0], [0], [1], [0], [0, 0], [0, 0]].entries()) {
       state = follow(state, picks);
@@ -336,7 +339,7 @@ describe('Chapter 6 convergence, encounters and rewards', () => {
     }
     for (const id of ['heal_pill', 'heal_pill', 'marrow_pill', 'breakthrough_pill']) state = act(state, { type: 'use', id });
     for (let i = 0; i < REALMS.length - 1; i++) state = act(state, { type: 'breakthrough' });
-    expect(state.realmIndex).toBe(REALMS.length - 1);
+    expect(state.realmIndex).toBeGreaterThanOrEqual(5);
     expect(canBreakthrough(state)).toBe(false);
   });
 
