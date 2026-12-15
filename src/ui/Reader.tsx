@@ -15,7 +15,8 @@ export interface ReaderProps {
   state: SaveV3; motion: { id: number; direction: Direction }; blocked: boolean;
   theme: Theme; fontSize: FontSize; danmaku: boolean; act: (action: GameAction) => void;
   onTheme: (theme: Theme) => void; onFontSize: (size: FontSize) => void; onDanmaku: () => void;
-  onArt: (key: PortraitKey) => void; onCatalog: () => void; onSwordBox: () => void; onShelf: () => void;
+  onArt: (key: PortraitKey) => void; onStartBattle: (battleId: string) => void;
+  onCatalog: () => void; onSwordBox: () => void; onShelf: () => void;
   onContinue: () => void; onReplay: () => void;
 }
 const interaction = 'button, a, input, select, textarea, [data-no-turn], [contenteditable]';
@@ -96,6 +97,7 @@ export function Reader(props: ReaderProps) {
       <article key={motion.id} className={`reader-page${motion.direction !== 'none' ? ` turn-${motion.direction}` : ''}`}>
         <ReaderPage chapter={chapter} page={page} state={state} onArt={props.onArt}
           onChoose={(index) => { setMenu(false); act({ type: 'choose', index }); }}
+          onStartBattle={(battleId) => { setMenu(false); props.onStartBattle(battleId); }}
           onRewind={() => act({ type: 'rewind' })} onContinue={props.onContinue} onReplay={props.onReplay}
           onSwordBox={props.onSwordBox} onUrge={() => act({ type: 'urge' })} onShelf={props.onShelf} />
       </article>

@@ -25,7 +25,11 @@ describe('v3 persistence', () => {
     expect(persistence.save(loaded)).toBe(true);
     const saved = JSON.parse(map.get(SAVE_KEY)!);
     expect(saved.version).toBe(3);
-    expect(Object.keys(saved).sort()).toEqual([...Object.keys(fixture), 'rewardClaims'].sort());
+    const expectedNewKeys = [
+      'rewardClaims', 'enhancements', 'materials', 'unlockedFlames', 'equippedFlame',
+      'flameLevels', 'assistTeam', 'clearedTrials', 'dualCultivateCount', 'unlockedBondEvents', 'defeatedBosses',
+    ];
+    expect(Object.keys(saved).sort()).toEqual([...Object.keys(fixture), ...expectedNewKeys].sort());
     expect(persistence.load()).toEqual(loaded);
     const upgraded = transition(loaded, { type: 'breakthrough' }).state;
     const reset = transition(upgraded, { type: 'rewind' }).state;
@@ -55,9 +59,13 @@ describe('v3 persistence', () => {
     seed.inventory.qingshuang_sword = 1;
     seed.equipped.weapon = 'qingshuang_sword';
     let ch5 = act(seed, { type: 'openChapter', index: 4 });
-    for (let i = 0; i < 12 && !ch5.completedChapters.includes('ch5'); i++) {
+    for (let i = 0; i < 14 && !ch5.completedChapters.includes('ch5'); i++) {
       const end = currentPage(ch5)?.end;
-      ch5 = act(ch5, end?.type === 'choice' ? { type: 'choose', index: end.choiceId === 'ch5_duel' ? 0 : route } : { type: 'next' });
+      ch5 = act(ch5, end?.type === 'choice'
+        ? { type: 'choose', index: end.choiceId === 'ch5_duel' ? 0 : route }
+        : end?.type === 'battle'
+          ? { type: 'finishBattle', enemyId: end.battleId, victory: true, consumedItems: {} }
+          : { type: 'next' });
     }
     const finalPage = currentPage(ch5)!;
     if (finalPage.end?.type !== 'chapterEnd' || !finalPage.end.endingId || !ch5.rewindSnapshot) throw new Error('Missing old ending');

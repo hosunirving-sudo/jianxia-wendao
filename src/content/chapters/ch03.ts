@@ -129,6 +129,27 @@ const chapter: Chapter = {
       pages: [
         {
           location: '后山 · 断剑峡谷',
+          inlinePortrait: 'linchen',
+          portraitCaption: '林尘 · 断剑峡谷，听风迎战',
+          danmaku: ['硬核回合 BOSS 战来了！看准王虎蓄力用听风破招！！'],
+          paragraphs: [
+            '「找死！」铁拳王虎怒极反笑，一对精铁指虎爆出沉闷风雷声，炼气三层巅峰的霸道灵压碾碎脚下碎石，死死锁死你周身退路！',
+            '识海中曦月冷冽提醒：「记住本座教你的——等他右拳沉肩【蓄力】那一息，以《拔剑术·听风》抢先手破招打断，必可一剑震碎他的蛮横拳势！」',
+          ],
+        },
+      ],
+      end: {
+        type: 'battle',
+        battleId: 'boss_wanghu',
+        nextSection: 'c3_after_draw',
+        buttonLabel: '⚔️ 听风拔剑 · 硬核对决铁拳王虎',
+      },
+    },
+
+    c3_after_draw: {
+      pages: [
+        {
+          location: '后山 · 断剑峡谷',
           danmaku: ['听风辨位太帅了！！这才是真实剑修以弱胜强的爽感！'],
           paragraphs: [
             (state) => ({ type: 'climax', text: hasWangHuEdge(state)
@@ -150,9 +171,30 @@ const chapter: Chapter = {
       pages: [
         {
           location: '后山 · 断剑峡谷',
+          inlinePortrait: 'linchen',
+          portraitCaption: '林尘 · 碎石诱敌，生擒王虎',
+          danmaku: ['地形设伏 + 硬核实战！先把王虎打趴再拷问！'],
+          paragraphs: [
+            '你故意卖了个步法破绽退向峡谷碎石斜坡！王虎见状狂喜扑上，铁拳挟着裂石劲风轰然压顶，誓要将你生生捶死在崖底！',
+            '「引他入局还不够，得真刀真枪把他的护体灵气拆散才肯吐实话！」识海中曦月冷笑一声，「抓紧剑柄，先打断他这记崩山拳！」',
+          ],
+        },
+      ],
+      end: {
+        type: 'battle',
+        battleId: 'boss_wanghu',
+        nextSection: 'c3_after_trap',
+        buttonLabel: '⚔️ 碎石借势 · 硬核擒拿铁拳王虎',
+      },
+    },
+
+    c3_after_trap: {
+      pages: [
+        {
+          location: '后山 · 断剑峡谷',
           danmaku: ['生擒拷问出断魂谷线索！剧情越铺越精彩了！'],
           paragraphs: [
-            '你故意卖了个步法破绽退向峡谷碎石斜坡。王虎见状狂喜扑上，左脚刚踏上滑石便重心一歪，被你一记剑柄重重磕在腕骨麻筋上，指虎当场脱手，整个人狼狈扑地！',
+            '连番拆招压制之下，王虎左脚踩中滑石重心彻底失衡，被你一记剑柄重重磕在腕骨麻筋上，精铁指虎当场脱手，整个人狼狈扑地！',
             '冰冷的剑尖抵住他咽喉，王虎吓得魂飞魄散，抖索着全招了：「别杀我！三年前断魂谷确实是赵家二爷亲自安排人埋伏你的，连王执事都收了封口费！我只知道他们今晚还派了‘影狼’去盯苏师姐……」',
             '你眼神骤寒，一剑柄震晕王虎，摸走他身上的【破境聚气丹】与灵石袋，拔腿便往苏清雪居住的外门竹林方向狂奔而去！',
             { type: 'system', text: '线索【王虎口供】已录入灵玉珠的证据簿。' },

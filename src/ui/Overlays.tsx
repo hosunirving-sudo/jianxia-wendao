@@ -74,10 +74,12 @@ export function Lightbox({ art, state, onClose, onUrge }: {
 }) {
   const idPrefix = `lightbox-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const portrait = art.kind === 'portrait' ? resolvePortrait(art.key) : undefined;
-  const character = portrait?.character;
-  const entry = art.kind === 'silhouette' ? CHARACTERS[art.id] ?? HEROINE_SILHOUETTES[art.id] : character;
+  const silChar = art.kind === 'silhouette' ? CHARACTERS[art.id] : undefined;
+  const unlockedNoArt = Boolean(silChar && state.unlockedCharacters.includes(silChar.id));
+  const character = portrait?.character ?? (unlockedNoArt ? silChar : undefined);
+  const entry = art.kind === 'silhouette' ? silChar ?? HEROINE_SILHOUETTES[art.id] : character;
   if (!entry) return null;
-  return <Modal className="lightbox-dialog" label={portrait ? '高清人物立绘' : '红颜剪影预告'} onClose={onClose}>
+  return <Modal className="lightbox-dialog" label={portrait ? '高清人物立绘' : unlockedNoArt ? '红颜档案' : '红颜剪影预告'} onClose={onClose}>
     <div className="portrait-lightbox">
       <div className="lightbox-content">
         {portrait ? <img className="lightbox-img" data-portrait={portrait.key} src={portrait.src} alt={entry.name} decoding="async" />
@@ -88,10 +90,10 @@ export function Lightbox({ art, state, onClose, onUrge }: {
             <span className="splash-role-pill">{character ? (character.affinityKey
               ? `${character.affinityLabel || '好感'} ${state.affinity[character.affinityKey] ?? 0}` : currentRealm(state).name) : entry.role}</span>
           </div><button className="sheet-close-btn" type="button" onClick={onClose} data-first-focus>关闭</button></div>
-          <div className="lightbox-note">{portrait ? `${portrait.character.title} · ${portrait.label}` : entry.unlockClue}</div>
+          <div className="lightbox-note">{portrait ? `${portrait.character.title} · ${portrait.label}` : unlockedNoArt ? `${character!.title} · 高清立绘待替换` : entry.unlockClue}</div>
           <div className="splash-quote">{character ? character.quote : entry.teaserQuote}</div>
           <p className="lightbox-bio">{character ? character.bio : `推进连载剧情与她正式结缘后，即可点亮高清立绘并激活红颜录属性加成（当前催更热度：${state.urgeCount}）。`}</p>
-          {!portrait && <div className="page-end-actions"><button className="btn-primary-xianxia" type="button" onClick={onUrge}>🔥 催更解锁后续章节</button></div>}
+          {!portrait && !unlockedNoArt && <div className="page-end-actions"><button className="btn-primary-xianxia" type="button" onClick={onUrge}>🔥 催更解锁后续章节</button></div>}
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isPortraitKey, portraits } from '../../src/assets/portraits';
 import { resolvePortrait } from '../../src/engine/portraitProgress';
 import { BOOK_META, CHARACTERS, HEROINE_ROSTER_ORDER, HEROINE_SILHOUETTES, ITEMS, SKILLS } from '../../src/content/catalog';
+import { ENEMIES } from '../../src/content/cultivation';
 import { chapters } from '../../src/engine/reading';
 import type { Effects } from '../../src/engine/types';
 
@@ -25,6 +26,9 @@ describe('content integrity', () => {
     ['suqingxue_sword', 'suqingxue-sword.jpg'],
     ['suqingxue_lantern', 'suqingxue-lantern.jpg'],
     ['mystery_xiyue', 'xiyue.jpg'],
+    ['xiaolinger', 'xiaolinger.jpg'],
+    ['muronglengyue', 'muronglengyue.jpg'],
+    ['yeqingcheng', 'yeqingcheng.jpg'],
   ] as const)('resolves %s to its own JPEG', (key, filename) => {
     expect(resolvePortrait(key)?.src.split('/').at(-1)).toBe(filename);
   });
@@ -57,6 +61,10 @@ describe('content integrity', () => {
         }
         const { end } = section;
         if (end.type === 'goto') visit(end.target, [...chain, id]);
+        if (end.type === 'battle') {
+          expect(Object.hasOwn(ENEMIES, end.battleId), end.battleId).toBe(true);
+          visit(end.nextSection, [...chain, id]);
+        }
         if (end.type === 'badEnd') deaths++;
         if (end.type === 'choice') {
           choices++;
@@ -80,8 +88,8 @@ describe('content integrity', () => {
       pages += chapterPages;
       pageCounts.push(chapterPages);
     }
-    expect(pageCounts).toEqual([12, 6, 7, 8, 12, 14]);
-    expect({ nodes, pages, choices, options, deaths }).toEqual({ nodes: 32, pages: 59, choices: 8, options: 20, deaths: 4 });
+    expect(pageCounts).toEqual([12, 6, 9, 10, 12, 14, 9]);
+    expect({ nodes, pages, choices, options, deaths }).toEqual({ nodes: 43, pages: 72, choices: 9, options: 23, deaths: 4 });
     expect(BOOK_META.publishedCount).toBe(chapters.length);
     expect(BOOK_META.nextChapterTeaser.number).toBe(chapters.length + 1);
     expect(endings).toEqual(new Set(['ending_qingmei', 'ending_truth']));

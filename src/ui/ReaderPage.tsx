@@ -1,4 +1,5 @@
 import { CHARACTERS, BOOK_META } from '../content/catalog';
+import { ENEMIES } from '../content/cultivation';
 import type { PortraitKey } from '../assets/portraits';
 import { resolvePortrait } from '../engine/portraitProgress';
 import { choiceClaim } from '../engine/rewards';
@@ -9,6 +10,7 @@ import type { Chapter, SavedPage, SaveV3 } from '../engine/types';
 interface Props {
   chapter: Chapter; page: SavedPage; state: SaveV3;
   onArt: (key: PortraitKey) => void; onChoose: (index: number) => void; onRewind: () => void;
+  onStartBattle: (battleId: string) => void;
   onContinue: () => void; onReplay: () => void; onSwordBox: () => void;
   onUrge: () => void; onShelf: () => void;
 }
@@ -45,8 +47,25 @@ export function ReaderPage(props: Props) {
   </>;
 }
 
-function PageEnd({ chapter, page, state, onChoose, onRewind, onContinue, onReplay, onSwordBox, onUrge, onShelf }: Props) {
+function PageEnd({ chapter, page, state, onChoose, onRewind, onStartBattle, onContinue, onReplay, onSwordBox, onUrge, onShelf }: Props) {
   const { end } = page;
+  if (end?.type === 'battle') {
+    const enemy = ENEMIES[end.battleId];
+    const cleared = state.currentPageIndex + 1 < state.bookPages.length;
+    return <div className="page-end-box story-battle-box" data-no-turn>
+      <div className="page-end-title">⚔️ {enemy ? `${enemy.name}（${enemy.realmLabel}）` : '硬核强敌对决'}</div>
+      <div className="page-end-desc">
+        {enemy?.tacticHint}
+        {cleared && <><br /><strong className="text-gold">✓ 此战已胜，向右翻页继续后续剧情（亦可再次挑战磨砺剑法）。</strong></>}
+      </div>
+      <div className="page-end-actions wrap">
+        <button className="btn-primary-xianxia" type="button" onClick={() => onStartBattle(end.battleId)}>
+          {end.buttonLabel || `⚔️ 拔剑迎战 · ${enemy?.name ?? '强敌'}`}
+        </button>
+        <button className="btn-ghost-xianxia" type="button" onClick={onSwordBox}>📦 战前整备（炼器/炼丹/红颜助战）</button>
+      </div>
+    </div>;
+  }
   if (end?.type === 'choice') {
     const resolved = page.choiceResolvedIndex;
     return <div className="inline-choice-wrap" data-no-turn>
